@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料の取り込み | ARCHITIVE</title>
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar" data-active="import" aria-label="メインメニュー"></nav>
+<main class="content">
+<h1>資料の取り込み</h1>
+<div class="row stretch">
+  <div class="side" style="border:2px dashed #9db8dc;border-radius:14px;background:#fff;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#074aa2" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
+    <span style="font-size:15px;font-weight:700">ここにファイルをドロップ</span>
+    <span class="muted" style="font-size:12px">PDF・画像・CADデータ（形式は確認中）</span>
+    <label class="btn" style="border-color:var(--main);color:var(--main);font-weight:700;font-size:13px;height:38px">ファイルを選ぶ<input type="file" multiple style="display:none"></label>
+  </div>
+  <section class="card flush" style="flex:2 1 380px;min-width:0">
+    <h2 class="card-title">処理の状況</h2>
+    <div class="list-row" style="font-size:13px;padding:11px 18px"><span>L型擁壁_構造図.pdf</span><span style="display:flex;gap:8px;align-items:center"><span class="badge warn">確認待ち</span></span></div>
+    <div class="list-row" style="font-size:13px;padding:11px 18px"><span>擁壁_展開図.pdf</span><span style="display:flex;gap:8px;align-items:center"><span class="badge main">読み取り中</span></span></div>
+    <div class="list-row" style="font-size:13px;padding:11px 18px"><span>排水路_平面図.pdf</span><span style="display:flex;gap:8px;align-items:center"><span class="badge ok">登録済み</span></span></div>
+    <div class="list-row" style="font-size:13px;padding:11px 18px"><span>scan_0012.jpg</span><span style="display:flex;gap:8px;align-items:center"><span class="badge ng">失敗</span><button class="btn small" type="button">再処理</button></span></div>
+  </section>
+</div>
+<section class="card">
+  <div class="page-head" style="gap:10px"><h2>読み取り結果の確認：L型擁壁_構造図.pdf</h2><span class="badge warn" style="font-size:12px;padding:3px 10px">要確認 2項目</span></div>
+  <div class="row">
+    <div style="flex:1 1 320px;min-height:300px;border:1px solid #d3e0f0;border-radius:10px;background:#f7fafd;position:relative">
+      <svg viewBox="0 0 400 280" style="width:100%;height:100%;position:absolute;inset:0" fill="none" stroke="#7d9cc6" stroke-width="1.5" role="img" aria-label="図面のプレビュー"><rect x="10" y="10" width="380" height="260"/><path d="M60 220h140M60 220V80h30v140M90 200h110"/><rect x="250" y="200" width="130" height="60" stroke="#074aa2" stroke-width="2.5"/><path d="M250 220h130M250 240h130M300 200v60"/></svg>
+      <span style="position:absolute;right:18px;bottom:74px;font-size:11px;font-weight:700;color:var(--main);background:#fff;padding:1px 6px;border-radius:4px">表題欄を読み取り</span>
+    </div>
+    <div style="flex:1 1 300px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start"><label class="field small"><span>工事名</span><input class="input" type="text" value="○○線道路改良工事" style="height:38px"></label><label class="field small"><span>得意先 <span style="color:var(--ok);font-weight:700">一覧と照合済み</span></span><input class="input" type="text" value="○○県" style="height:38px"></label><label class="field small"><span>図面名</span><input class="input" type="text" value="L型擁壁 構造図" style="height:38px"></label><label class="field small"><span>図番</span><input class="input" type="text" value="S-012" style="height:38px"></label><label class="field small"><span>担当者 <span style="color:#8a5a00;font-weight:700">要確認</span></span><input class="input warn" type="text" value="山田" style="height:38px"></label><label class="field small"><span>日付</span><input class="input" type="text" value="2024年10月" style="height:38px"></label><label class="field small"><span>縮尺 <span style="color:#8a5a00;font-weight:700">要確認</span></span><input class="input warn" type="text" value="1:50" style="height:38px"></label><label class="field small"><span>資料の種類</span><input class="input" type="text" value="図面" style="height:38px"></label></div>
+  </div>
+  <div class="btn-row end"><button class="btn" type="button">あとで確認</button><button class="btn primary" type="button">確認して登録</button></div>
+</section>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利用者管理 | ARCHITIVE</title>
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar" data-active="admin" aria-label="メインメニュー"></nav>
+<main class="content">
+<div class="page-head"><h1>利用者管理</h1><button class="btn primary" type="button">利用者を追加</button></div>
+<div class="grid-stats">
+  <div class="stat"><div class="label">利用中の人数</div><div class="value" id="active"></div></div>
+  <div class="stat"><div class="label">今月のAI利用料（表示例）</div><div class="value" style="color:var(--main)">[金額] 円</div></div>
+  <div class="stat"><div class="label">今月の相談件数（表示例）</div><div class="value">[件数] 件</div></div>
+</div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>氏名</th><th>部署</th><th>役割</th><th>ログイン方式</th><th>状態</th><th>最終ログイン</th><th aria-label="操作"></th></tr></thead>
+    <tbody>
+        <tr class="user" data-on="1"><td style="font-weight:500">山田 太郎</td><td>工事部</td><td>管理者</td><td>LINE</td><td><span class="badge status"></span></td><td class="muted">12月26日</td><td class="num" style="padding:8px 14px"><button class="btn small" type="button"></button></td></tr>
+        <tr class="user" data-on="1"><td style="font-weight:500">佐藤 花子</td><td>工事部</td><td>一般</td><td>メールアドレス</td><td><span class="badge status"></span></td><td class="muted">12月25日</td><td class="num" style="padding:8px 14px"><button class="btn small" type="button"></button></td></tr>
+        <tr class="user" data-on="1"><td style="font-weight:500">鈴木 一郎</td><td>工務部</td><td>一般</td><td>LINE</td><td><span class="badge status"></span></td><td class="muted">12月25日</td><td class="num" style="padding:8px 14px"><button class="btn small" type="button"></button></td></tr>
+        <tr class="user" data-on="1"><td style="font-weight:500">田中 次郎</td><td>事務</td><td>一般</td><td>Google</td><td><span class="badge status"></span></td><td class="muted">12月24日</td><td class="num" style="padding:8px 14px"><button class="btn small" type="button"></button></td></tr>
+        <tr class="user" data-on="0"><td style="font-weight:500">高橋 三郎</td><td>工事部</td><td>一般</td><td>LINE</td><td><span class="badge status"></span></td><td class="muted">12月10日</td><td class="num" style="padding:8px 14px"><button class="btn small" type="button"></button></td></tr>
+    </tbody>
+  </table>
+</div>
+<section class="card" style="padding:18px 20px;gap:8px">
+  <h2 style="font-size:15px">操作履歴</h2>
+  <div class="muted" style="font-size:13px;display:flex;flex-direction:column;gap:6px">
+    <span>12月25日 17:40　管理者が「高橋 三郎」を停止しました</span>
+    <span>12月25日 10:12　佐藤 花子が「L型擁壁 構造図」を登録しました</span>
+    <span>12月24日 15:03　管理者が修正内容を1件承認しました</span>
+  </div>
+</section>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+function refresh() {
+  var n = 0;
+  document.querySelectorAll('tr.user').forEach(function (tr) {
+    var on = tr.getAttribute('data-on') === '1'; if (on) n++;
+    var b = tr.querySelector('.status'); b.textContent = on ? '利用中' : '停止中'; b.className = 'badge status ' + (on ? 'ok' : 'off');
+    tr.querySelector('button').textContent = on ? '停止する' : '再開する';
+  });
+  document.getElementById('active').textContent = n + ' 人';
+}
+document.querySelectorAll('tr.user button').forEach(function (btn) {
+  btn.addEventListener('click', function () { var tr = btn.closest('tr'); tr.setAttribute('data-on', tr.getAttribute('data-on') === '1' ? '0' : '1'); refresh(); });
+});
+refresh();
+</script>
+</body>
+</html>

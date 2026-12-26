@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ログイン | ARCHITIVE</title>
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 20px">
+  <div class="card" style="width:100%;max-width:440px;padding:44px 40px;gap:22px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <img src="assets/img/logo.png" alt="ARCHITIVE Architecture Library for Construction" style="width:300px;height:auto">
+      <h1 style="font-size:20px">ログイン</h1>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a class="btn" href="top.html" style="height:48px;border:none;background:#067a3a;color:#fff;font-weight:700;gap:10px">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6c-.1.4.3.7.7.5l3.7-2.4C18.9 18.8 22 15.3 22 11c0-4.4-4.5-8-10-8z" fill="#fff"/></svg>
+        LINEでログイン</a>
+      <a class="btn" href="top.html" style="height:46px">Googleアカウントでログイン</a>
+      <a class="btn" href="top.html" style="height:46px">Microsoftアカウントでログイン</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;color:var(--sub);font-size:13px">
+      <div style="flex:1;height:1px;background:var(--line)"></div>またはメールアドレスで<div style="flex:1;height:1px;background:var(--line)"></div>
+    </div>
+    <form action="top.html" style="display:flex;flex-direction:column;gap:14px">
+      <label class="field">メールアドレス<input class="input" type="email" placeholder="name@example.co.jp"></label>
+      <label class="field">パスワード<input class="input" type="password" placeholder="パスワード"></label>
+      <button class="btn primary block" type="submit">ログイン</button>
+      <a href="#" style="align-self:center;font-size:13px">パスワードを忘れた場合</a>
+    </form>
+    <p style="font-size:12px;color:var(--sub);text-align:center;line-height:1.6">ログイン方式は導入時に相談して決定します。<br>アカウントは管理者が登録・停止します。</p>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

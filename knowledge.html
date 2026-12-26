@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学習（知識の承認） | ARCHITIVE</title>
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar" data-active="knowledge" aria-label="メインメニュー"></nav>
+<main class="content">
+<div><h1>学習（知識の承認）</h1><p class="page-sub">利用者が修正した回答を確認します。承認した内容だけが、今後の回答に使われます。</p></div>
+<div role="tablist" aria-label="状態" style="display:flex;gap:6px;border-bottom:1px solid var(--line)"><button type="button" role="tab" data-tab="pending" data-label="承認待ち" style="height:42px;padding:0 16px;border:none;border-bottom:3px solid transparent;background:transparent;font-family:inherit;font-size:14px;cursor:pointer">承認待ち</button><button type="button" role="tab" data-tab="approved" data-label="承認済み" style="height:42px;padding:0 16px;border:none;border-bottom:3px solid transparent;background:transparent;font-family:inherit;font-size:14px;cursor:pointer">承認済み</button><button type="button" role="tab" data-tab="rejected" data-label="却下" style="height:42px;padding:0 16px;border:none;border-bottom:3px solid transparent;background:transparent;font-family:inherit;font-size:14px;cursor:pointer">却下</button></div>
+<article class="card know" data-state="pending" style="padding:18px 20px">
+  <div class="page-head muted" style="font-size:12px;gap:8px"><span>修正者：佐藤 花子（工事部）</span><span>12月25日</span></div>
+  <div style="font-size:15px;font-weight:700">Q. 現場の安全朝礼で使う資料の保管期間は？</div>
+  <div class="compare"><div><div class="cap">AIの回答</div>法令で定めはありません。社内規定に従ってください。</div><div class="new"><div class="cap">修正内容</div>当社では工事完了後3年間保管する社内ルールがあります。総務の文書管理規程を参照。</div></div>
+  <div class="btn-row end actions"><button class="btn" type="button" data-act="rejected">却下</button><button class="btn primary" type="button" data-act="approved">承認して回答に反映</button></div>
+</article>
+<article class="card know" data-state="pending" style="padding:18px 20px">
+  <div class="page-head muted" style="font-size:12px;gap:8px"><span>修正者：鈴木 一郎（工務部）</span><span>12月24日</span></div>
+  <div style="font-size:15px;font-weight:700">Q. 施工計画書の提出先は？</div>
+  <div class="compare"><div><div class="cap">AIの回答</div>発注者の監督職員に提出します。</div><div class="new"><div class="cap">修正内容</div>○○県の工事は、監督職員に加えて出先事務所の担当係にも写しを提出する運用になっています。</div></div>
+  <div class="btn-row end actions"><button class="btn" type="button" data-act="rejected">却下</button><button class="btn primary" type="button" data-act="approved">承認して回答に反映</button></div>
+</article>
+<article class="card know" data-state="pending" style="padding:18px 20px">
+  <div class="page-head muted" style="font-size:12px;gap:8px"><span>修正者：田中 次郎（事務）</span><span>12月23日</span></div>
+  <div style="font-size:15px;font-weight:700">Q. 協力会社への注文書の様式は？</div>
+  <div class="compare"><div><div class="cap">AIの回答</div>一般的な注文書の様式を案内しました。</div><div class="new"><div class="cap">修正内容</div>社内の注文書ひな形（Excel）を使用します。図書館の「様式集」にあります。</div></div>
+  <div class="btn-row end actions"><button class="btn" type="button" data-act="rejected">却下</button><button class="btn primary" type="button" data-act="approved">承認して回答に反映</button></div>
+</article>
+<p id="empty" class="card" style="padding:40px;text-align:center;color:var(--sub);font-size:14px">該当する修正はありません</p>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+var current = 'pending';
+function refresh() {
+  var cards = document.querySelectorAll('.know');
+  var count = { pending: 0, approved: 0, rejected: 0 };
+  cards.forEach(function (c) {
+    var s = c.getAttribute('data-state'); count[s]++;
+    c.style.display = s === current ? '' : 'none';
+    c.querySelector('.actions').style.display = s === 'pending' ? '' : 'none';
+  });
+  document.querySelectorAll('[data-tab]').forEach(function (t) {
+    var id = t.getAttribute('data-tab'), on = id === current;
+    t.textContent = t.getAttribute('data-label') + '（' + count[id] + '）';
+    t.setAttribute('aria-selected', on);
+    t.style.borderBottomColor = on ? '#074aa2' : 'transparent';
+    t.style.color = on ? '#074aa2' : '#5d6b7e';
+    t.style.fontWeight = on ? 700 : 400;
+  });
+  document.getElementById('empty').style.display = count[current] ? 'none' : '';
+}
+document.querySelectorAll('[data-tab]').forEach(function (t) { t.addEventListener('click', function () { current = t.getAttribute('data-tab'); refresh(); }); });
+document.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () { b.closest('.know').setAttribute('data-state', b.getAttribute('data-act')); refresh(); }); });
+refresh();
+</script>
+</body>
+</html>

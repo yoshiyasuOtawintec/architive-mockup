@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相談チャット | ARCHITIVE</title>
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar" data-active="chat" aria-label="メインメニュー"></nav>
+<main class="content">
+<div class="page-head"><h1>相談チャット</h1><button class="btn" type="button">新しい相談</button></div>
+<div class="row">
+  <div class="grow" style="display:flex;flex-direction:column;gap:16px">
+    <div style="align-self:flex-end;max-width:80%;background:var(--main);color:#fff;border-radius:14px 14px 4px 14px;padding:12px 16px;font-size:14px;line-height:1.7">法面で高さ2mを超える場所の作業があります。作業床や手すりの基準を教えてください。</div>
+    <div class="card" style="padding:18px 20px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)"><img src="assets/img/icon.png" alt="" style="width:24px;height:24px">ARCHITIVE</div>
+      <p style="font-size:14px;line-height:1.8">高さ2m以上で墜落のおそれがある場所で作業する場合は、作業床を設ける必要があります<a href="#ref1"> [1]</a>。作業床を設けることが難しい場合は、防網を張り、墜落制止用器具を使用させるなどの措置が必要です<a href="#ref1"> [1]</a>。</p>
+      <p style="font-size:14px;line-height:1.8">社内の施工要領書では、法面上の作業床の幅や手すりの高さを具体的に定めています<a href="#ref2"> [2]</a>。現場の条件に合わせて、施工計画書に反映してください。</p>
+      <div class="note-box warn">安全に関わる内容です。最終的な判断は担当者が確認してください。</div>
+      <div class="btn-row">
+        <button class="btn small" type="button">役に立った</button>
+        <button class="btn small" type="button">回答を修正する</button>
+        <a class="btn small soft" href="document.html">この内容で書類を作る</a>
+      </div>
+    </div>
+    <div class="card" style="padding:12px;border-color:var(--input-line)">
+      <label for="q" style="font-size:13px;font-weight:500;color:var(--sub)">相談内容</label>
+      <textarea id="q" rows="3" placeholder="質問や依頼を入力してください" style="border:none;resize:none;font-family:inherit;font-size:15px;outline:none"></textarea>
+      <div class="page-head" style="gap:10px">
+        <div class="toggle" role="group" aria-label="確認レベル">
+          <button type="button" class="on">通常</button>
+          <button type="button">重要（複数AIでチェック）</button>
+        </div>
+        <button class="btn primary" type="button">送信</button>
+      </div>
+    </div>
+  </div>
+  <aside class="card side" style="padding:18px">
+    <h2 style="font-size:15px">回答の根拠</h2>
+    <div id="ref1" style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px">
+      <span style="font-size:11px;font-weight:700;color:var(--main)">[1] 法令</span>
+      <span style="font-size:14px;font-weight:700">労働安全衛生規則 第518条</span>
+      <span style="font-size:12px;color:var(--sub)">作業床の設置等／12月26日取得</span>
+    </div>
+    <div id="ref2" style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px">
+      <span style="font-size:11px;font-weight:700;color:var(--main)">[2] 社内資料</span>
+      <span style="font-size:14px;font-weight:700">法面工 施工要領書</span>
+      <span style="font-size:12px;color:var(--sub)">12ページ／2023年4月版</span>
+      <a href="library.html" style="font-size:13px;margin-top:4px">資料を開く</a>
+    </div>
+  </aside>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
